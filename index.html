@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GDG AITR Event Registration</title>
+
+    <meta name="description" content="Register for Google Developer Groups AITR events. Join our community of developers and tech enthusiasts." />
+    <meta name="author" content="GDG AITR" />
+
+    <meta property="og:title" content="GDG AITR Event Registration" />
+    <meta property="og:description" content="Register for Google Developer Groups AITR events. Join our community of developers and tech enthusiasts." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://d33wubrfki0l68.cloudfront.net/68d36f7dbeb343eee24b3dbb/screenshot_2025-09-24-04-11-49-0000.webp" />
+    <meta property="og:image:alt" content="GDG AITR Event Registration System" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GDG AITR Event Registration" />
+    <meta name="twitter:description" content="Register for Google Developer Groups AITR events. Join our community of developers and tech enthusiasts." />
+    <meta name="twitter:site" content="@dualitedev" />
+    <meta name="twitter:image" content="https://d33wubrfki0l68.cloudfront.net/68d36f7dbeb343eee24b3dbb/screenshot_2025-09-24-04-11-49-0000.webp" />
+
+    <link rel="canonical" href="https://tion-system-w2tg-alphaproject.netlify.app" />
+
+     <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GDG AITR Event Registration",
+      "url": "https://tion-system-w2tg-alphaproject.netlify.app",
+      "description": "Register for Google Developer Groups AITR events. Join our community of developers and tech enthusiasts.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "GDG AITR"
+      }
+    }
+    </script>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="container">
+          <div class="logo-section">
+            <div class="logo">
+              <i class="fab fa-google"></i>
+              <span>GDG AITR</span>
+            </div>
+            <p class="tagline">Google Developer Groups - AITR</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="container">
+          <!-- Registration Form Section -->
+          <section id="registration-section" class="form-section">
+            <div class="form-header">
+              <h1>Event Registration</h1>
+              <p>Join our upcoming tech event and connect with fellow developers!</p>
+            </div>
+
+            <form id="registration-form" class="registration-form">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+                <span class="error-message" id="name-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-message" id="email-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+                <span class="error-message" id="phone-error"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="year">Year of Study *</label>
+                  <select id="year" name="year" required>
+                    <option value="">Select Year</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="Faculty">Faculty</option>
+                  </select>
+                  <span class="error-message" id="year-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="branch">Branch *</label>
+                  <select id="branch" name="branch" required>
+                    <option value="">Select Branch</option>
+                    <option value="Computer Science Engineering">Computer Science Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & Communication">Electronics & Communication</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <span class="error-message" id="branch-error"></span>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                <span class="btn-text">Register Now</span>
+                <span class="btn-loader" id="btn-loader">
+                  <i class="fas fa-spinner fa-spin"></i>
+                </span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Success Message -->
+          <section id="success-section" class="success-section hidden">
+            <div class="success-card">
+              <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h2>Registration Successful!</h2>
+              <p>Thank you for registering for our event. You'll receive a confirmation email shortly.</p>
+              <button id="register-another" class="secondary-btn">Register Another</button>
+            </div>
+          </section>
+
+          <!-- Admin Section -->
+          <section id="admin-section" class="admin-section">
+            <div class="admin-header">
+              <h2>Admin Panel</h2>
+              <div class="admin-actions">
+                <button id="view-registrations" class="admin-btn">
+                  <i class="fas fa-users"></i>
+                  View Registrations
+                </button>
+                <button id="download-csv" class="admin-btn">
+                  <i class="fas fa-download"></i>
+                  Download CSV
+                </button>
+                <button id="download-excel" class="admin-btn">
+                  <i class="fas fa-file-excel"></i>
+                  Download Excel
+                </button>
+              </div>
+            </div>
+
+            <!-- Registrations Table -->
+            <div id="registrations-table" class="table-container hidden">
+              <div class="table-header">
+                <h3>Registered Students</h3>
+                <span id="total-count" class="count-badge">0 registrations</span>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Year</th>
+                      <th>Branch</th>
+                      <th>Registration Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="registrations-tbody">
+                    <!-- Data will be populated here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Processing...</p>
+        </div>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div id="toast-container" class="toast-container"></div>
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
